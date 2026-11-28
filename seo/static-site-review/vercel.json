@@ -1,0 +1,48 @@
+{
+  "redirects": [
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/signin",
+      "destination": "https://app.lanxgrow.com/auth",
+      "permanent": false
+    },
+    {
+      "source": "/signup",
+      "destination": "https://app.lanxgrow.com/auth",
+      "permanent": false
+    },
+    {
+      "source": "/app/:path*",
+      "destination": "https://app.lanxgrow.com/:path*",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/service-worker.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/manifest.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        },
+        {
+          "key": "Content-Type",
+          "value": "application/manifest+json"
+        }
+      ]
+    }
+  ]
+}
