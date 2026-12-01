@@ -6,7 +6,7 @@ Updated 1 December 2026. The three-step repair release is complete. This tracker
 | --- | --- | --- |
 | 1. Technical foundation | Live legacy Home and Interview Prep redirects. Website preview passed 14 HTTP checks for additional canonical redirects and funnel query preservation. App preview serves noindex and redirects signed-out dashboard and report visitors to auth in Chromium. | Website redirects and app noindex released on 1 December. Check Google-selected Interview Prep canonical after recrawl. Treat admin and authenticated data isolation as separate checks. |
 | 2. Measurement infrastructure | Production custom dimensions and key event setup reviewed. Isolated website QA preview captures consent and routes funnel events to QA. | Verify QA reporting rows and attribution. Verify signup, onboarding, profile save and relogin in the live app using one approved throwaway identity, then validate production tagging and exclusion before publishing. |
-| 3. Website-wide SEO | Homepage definition, HR sample answer, public price at ₹411 with 18% GST included and the Resources guide are live. | P1 audited the public URLs and prepared updates on eight pages. Approve the P1 preview for release, then verify search and funnel impact. |
+| 3. Website-wide SEO | Homepage definition, HR sample answer, public price at ₹411 with 18% GST included and the Resources guide are live. | P1 audited the public URLs and prepared updates on eight pages. P1 deployed to www.lanxgrow.com. Monitor Google recrawl and measure search and funnel impact after analytics verification. |
 | 4. Keyword intelligence | Resources guide and HR example are live. | Validate keyword opportunities and map topics to target pages using settled Search Console data. |
 | 5. GEO foundation | Homepage product definition, existing llms.txt and public pricing verified. | Align facts and structured data. Measure citations and identifiable AI referrals. |
 | 6. QA and performance | Targeted website and app preview checks completed. | Full mobile accessibility and performance checks, then account and enabled product flows with QA identities. |
@@ -40,10 +40,17 @@ The QA build only loads the Google tag after opt-in on the preview. It uses the 
 - [x] Review the site's audited URLs and compare public page titles, H1, descriptions, canonical URLs and offer messaging. The crawl read 22 URLs including parameter variants.
 - [x] Update eight pages in preview. Homepage, Pricing and FAQ distinguish the free warm-up from the planned passes and show ₹411 inclusive of GST. How It Works and Get Started explain the warm-up and sample report. Smart AI explains the guided demo. Interview Prep adds a career-switch example and a link to the live-style seven-day Resources guide. Resources metadata reflects both the questions and guide.
 - [x] Verify 17 HTML destinations for distinct titles, one H1, description, canonical and intended robots policy. Verify the mobile Interview Prep → Resources guide → completed warm-up path in Chromium. Match all 47 preview source-file hashes with the intended set.
-- [ ] Obtain approval for the new P1 preview, then repeat production checks.
+- [x] Publish the approved P1 deployment and verify the eight live pages, legacy redirects, GST-inclusive pricing and warm-up completion.
 - [ ] Continue keyword validation, broader resource examples and GEO evidence per the original roadmap.
 
 Preview https://lanxgrow2-0website-h7rme2hnh-apoorvamishra0401-cmds-projects.vercel.app. Production baseline dpl_6axL1y6u1hkgfc1PSQHNb3rcxCCL.
+
+## P1 production release · 1 December 2026
+
+- The verified build dpl_FpqzhoVubHYfTPoBF4MLnYyEbSBM now serves www.lanxgrow.com. Immediate rollback target is dpl_6axL1y6u1hkgfc1PSQHNb3rcxCCL. Deployment comparison found precisely eight changed HTML files out of 47 and no removals.
+- All eight live pages returned HTTP 200, matched the verified preview byte-for-byte, had one H1 each and declared their expected canonical. The /interview-prep, /faq and /home URLs still redirect with HTTP 301 and preserve the query string. The verified Pricing HTML shows ₹411 inclusive of 18% GST. The live warm-up reached its completion screen and exposed the sample report link.
+- The current app deployment dpl_CvfdJEUqPhZyhP4cRN7GAGkfTMJQ was read-only checked. /auth, /report and /dashboard each served robots noindex, follow. This release did not change the app deployment.
+- Search Console lists the live sitemap with zero reported errors and warnings. Google’s Interview Prep canonical remains open pending recrawl. Signed-in QA and GA4 verification remain open.
 
 ## P0 follow-up · 1 December 2026
 
