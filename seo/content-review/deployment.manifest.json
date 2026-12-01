@@ -1,0 +1,11 @@
+{
+  "deploymentId": "dpl_BrkSHADKcrxDV1j1zoXtxsWuwBaL",
+  "previewUrl": "https://lanxgrow2-0website-auikzvkga-apoorvamishra0401-cmds-projects.vercel.app/resources/#seven-day-plan",
+  "baselineDeploymentId": "dpl_8PiZyNaLR5tm8dBp3bRTr9bCYGEP",
+  "baselineManifest": "seo/releases/2026-12-01-inclusive-price/deployment.manifest.json",
+  "sourceFile": {
+    "path": "site/resources/index.html",
+    "vercelSha1": "99e655a187dd55181d5e5c870850c448a201afe3",
+    "repositoryPath": "seo/content-review/site/resources/index.html"
+  }
+}
