@@ -48,7 +48,7 @@ Preview https://lanxgrow2-0website-h7rme2hnh-apoorvamishra0401-cmds-projects.ver
 ## P1 production release · 1 December 2026
 
 - The verified build dpl_FpqzhoVubHYfTPoBF4MLnYyEbSBM now serves www.lanxgrow.com. Immediate rollback target is dpl_6axL1y6u1hkgfc1PSQHNb3rcxCCL. Deployment comparison found precisely eight changed HTML files out of 47 and no removals.
-- All eight live pages returned HTTP 200, matched the verified preview byte-for-byte, had one H1 each and declared their expected canonical. The /interview-prep, /faq and /home URLs still redirect with HTTP 301 and preserve the query string. The verified Pricing HTML shows ₹411 inclusive of 18% GST. The live warm-up reached its completion screen and exposed the sample report link.
+- All eight updated live pages returned HTTP 200, matched the verified preview byte-for-byte, had one H1 each and declared their expected canonical. A follow-up production check verified all 17 HTML destinations returned HTTP 200 and matched the verified preview byte-for-byte. The /interview-prep, /faq and /home URLs still redirect with HTTP 301 and preserve the query string. The verified Pricing HTML shows ₹411 inclusive of 18% GST. The live warm-up reached its completion screen and exposed the sample report link.
 - The current app deployment dpl_CvfdJEUqPhZyhP4cRN7GAGkfTMJQ was read-only checked. /auth, /report and /dashboard each served robots noindex, follow. This release did not change the app deployment.
 - Search Console lists the live sitemap with zero reported errors and warnings. Google’s Interview Prep canonical remains open pending recrawl. Signed-in QA and GA4 verification remain open.
 
