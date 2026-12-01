@@ -60,6 +60,8 @@ Preview https://lanxgrow2-0website-h7rme2hnh-apoorvamishra0401-cmds-projects.ver
 
 - **Signup recovery.** Cloud Browser sign-out succeeded and the Create your account screen loaded with Email selected. The existing profile had no QA prefix and was not edited. Manual verification of one disposable `qa_test_` email is pending. No account or profile write has been made.
 
+- **Returned browser session.** Learner Home and Edit Profile opened. The available profile fields did not show a QA tag, so no profile was edited or saved. Test-account onboarding and relogin remain unverified. GA4 QA Realtime returned Missing permissions again. Search Console still reports Google canonical https://www.lanxgrow.com/interview-prep and declared canonical https://www.lanxgrow.com/interview-prep/.
+
 ## Regression and failed-attempt record · 1 December 2026
 
 - **Live website and app: 20/20 HTTP checks passed.** These covered redirects, preserved query parameters, pricing, the Resources guide, sign-in handoff, sitemap, expected 404 and app robots metadata. The live signed-out report also redirected to login in Chromium.
