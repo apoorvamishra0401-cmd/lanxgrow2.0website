@@ -53,7 +53,7 @@ Preview https://lanxgrow2-0website-h7rme2hnh-apoorvamishra0401-cmds-projects.ver
 
 ## Live signup and Search Console follow-up · 1 December 2026
 
-- **Cloud browser signup.** The live login and Sign up link rendered. Clicking Sign up navigated to Learner Home. The signed-in account identity was not verified, so no profile was opened or edited. No credentials were entered, no test record was created, and no rollback or cleanup was needed. Signup, onboarding, profile persistence and relogin are pending.
+- **Cloud browser signup.** The live login and Sign up link rendered. Clicking Sign up navigated to Learner Home. A second dedicated tab reached the same destination. The deployed route uses the server-verified session and saved profile before allowing access to the signup form, so this is consistent with the cloud browser already having a learner session. The account identity was not inspected. No profile was opened or edited. The user must sign out in the cloud browser and complete signup using the one disposable account. No credentials were entered, no test record was created, and no rollback or cleanup was needed. Signup, onboarding, profile persistence and relogin are pending.
 - **Search Console.** The homepage is submitted and indexed, and Google selected https://www.lanxgrow.com/ as canonical. For Interview Prep, the 1 December inspection still shows the unslashed Google-selected URL and the slashed site-declared URL. Google reports its last crawl as 30 November at 22:09 IST. Keep the recrawl gate open.
 
 ## Regression and failed-attempt record · 1 December 2026
