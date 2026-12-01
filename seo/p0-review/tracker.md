@@ -21,7 +21,7 @@ Updated 1 December 2026. The three-step repair release is complete. This tracker
 - [x] Verify QA network delivery. Google returned HTTP 204 for the guide CTA, warm-up start, warm-up completion and the app-entry CTA, all addressed to the QA measurement ID. The browser reached the app sign-in page.
 - [x] Verify the QA tag stays off by default and disables on revocation.
 - [ ] Confirm QA GA4 reporting and source attribution for the website-to-app journey. Browser capture also observed unclassified automatic page_view, click and scroll events. Review automatic collection in the QA stream before treating page-view and interaction totals as clean.
-- [ ] Verify live signup, onboarding, profile save and relogin in the cloud browser using one disposable `qa_test_` identity. The first browser attempt reached Learner Home after clicking Sign up. No form was submitted and no account or profile data was changed. Resume signup via manual handoff in a signed-out browser state. Remove only the throwaway records through a verified cleanup path or leave the tagged account isolated. Do not create a new Supabase project.
+- [ ] Verify live signup, onboarding, profile save and relogin in the cloud browser using one disposable `qa_test_` identity. Cloud Browser sign-out succeeded and the Create your account screen loaded with Email selected. The existing profile had no QA prefix and was not edited. Manual verification of one disposable `qa_test_` email is pending. No account or profile write has been made.
 - [ ] Verify production collection and internal traffic exclusion in test mode before enabling the filter.
 
 QA preview https://lanxgrow2-0website-k8o9n69z0-apoorvamishra0401-cmds-projects.vercel.app/resources/?analytics_qa=1.
@@ -53,10 +53,12 @@ Preview https://lanxgrow2-0website-h7rme2hnh-apoorvamishra0401-cmds-projects.ver
 
 ## Live signup and Search Console follow-up · 1 December 2026
 
-- **Cloud browser signup.** The live login and Sign up link rendered. Clicking Sign up navigated to Learner Home. A second dedicated tab reached the same destination. The deployed route uses the server-verified session and saved profile before allowing access to the signup form, so this is consistent with the cloud browser already having a learner session. The account identity was not inspected. No profile was opened or edited. The user must sign out in the cloud browser and complete signup using the one disposable account. No credentials were entered, no test record was created, and no rollback or cleanup was needed. Signup, onboarding, profile persistence and relogin are pending.
+- **Cloud browser signup.** The live login and Sign up link rendered. Clicking Sign up navigated to Learner Home. A second dedicated tab reached the same destination. The deployed route uses the server-verified session and saved profile before allowing access to the signup form, so this is consistent with the cloud browser already having a learner session. The account identity was not inspected. No profile was opened or edited. The first attempts could not complete sign-out. No credentials were entered, no test record was created, and no rollback or cleanup was needed. Signup, onboarding, profile persistence and relogin are pending.
 - **Search Console.** The homepage is submitted and indexed, and Google selected https://www.lanxgrow.com/ as canonical. For Interview Prep, the 1 December inspection still shows the unslashed Google-selected URL and the slashed site-declared URL. Google reports its last crawl as 30 November at 22:09 IST. Keep the recrawl gate open.
 
 - **Live Interview Prep audits.** SEO Audit returned HTTP 200 and confirmed that the page is indexable and declares the slashed canonical. It found no high or medium findings and flagged missing dimensions on two of four images. WPVibe Lighthouse returned 100/100 for mobile SEO. The Google-selected canonical still differs in Search Console.
+
+- **Signup recovery.** Cloud Browser sign-out succeeded and the Create your account screen loaded with Email selected. The existing profile had no QA prefix and was not edited. Manual verification of one disposable `qa_test_` email is pending. No account or profile write has been made.
 
 ## Regression and failed-attempt record · 1 December 2026
 
