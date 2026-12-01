@@ -1,0 +1,73 @@
+{
+  "redirects": [
+    {
+      "source": "/home",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/interview-prep",
+      "destination": "/interview-prep/",
+      "statusCode": 301
+    },
+    {
+      "source": "/faq",
+      "destination": "/faq/",
+      "statusCode": 301
+    },
+    {
+      "source": "/smart-ai",
+      "destination": "/smart-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-started",
+      "destination": "/get-started/",
+      "statusCode": 301
+    },
+    {
+      "source": "/early-access",
+      "destination": "/early-access/",
+      "statusCode": 301
+    },
+    {
+      "source": "/signin",
+      "destination": "https://app.lanxgrow.com/auth",
+      "permanent": false
+    },
+    {
+      "source": "/signup",
+      "destination": "https://app.lanxgrow.com/auth",
+      "permanent": false
+    },
+    {
+      "source": "/app/:path*",
+      "destination": "https://app.lanxgrow.com/:path*",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/service-worker.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/manifest.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        },
+        {
+          "key": "Content-Type",
+          "value": "application/manifest+json"
+        }
+      ]
+    }
+  ]
+}
