@@ -44,3 +44,9 @@ The QA build only loads the Google tag after opt-in on the preview. It uses the 
 - [ ] Continue keyword validation, broader resource examples and GEO evidence per the original roadmap.
 
 Preview https://lanxgrow2-0website-h7rme2hnh-apoorvamishra0401-cmds-projects.vercel.app. Production baseline dpl_6axL1y6u1hkgfc1PSQHNb3rcxCCL.
+
+## P0 follow-up · 1 December 2026
+
+- **Canonical.** Live HTTP, canonical HTML and sitemap checks agree on https://www.lanxgrow.com/interview-prep/. Apex and HTTP variants reach the same URL. The latest URL Inspection still lists the unslashed Google canonical and shows a 30 November crawl. Google previously accepted the indexing request. Keep the current URL signals in place while waiting for Google to recrawl.
+- **GA4 QA.** The QA stream in property 566072540 matches the configured measurement ID. Its Internal Traffic filter was in Testing, and Enhanced Measurement was on for page views, scrolls and outbound clicks. A fresh consented QA browser run received HTTP 204 for the guide CTA, warm-up start, warm-up completion and app-entry CTA. Today's processed Events report had no rows when inspected. A later browser session returned Missing permissions for the QA property, so report counts and attribution remain open. Production Realtime had no events in the checked 30-minute window, and the checked production HTML did not contain GA/GTM tag signatures. No analytics filter or stream setting was changed.
+- **Signup and onboarding.** A Supabase QA branch creation attempt returned INVALID_ARGUMENT. A follow-up branch list showed only the existing default branch. The Vercel app has no custom QA environment and shares the backend URL configuration between Production and Preview. The onboarding path creates a Supabase account and saves a profile. Running it needs a separate QA Supabase environment and preview-only server and browser credentials. Do not use production accounts or live customer data for this check.
