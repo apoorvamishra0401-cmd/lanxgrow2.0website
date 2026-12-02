@@ -3,6 +3,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import assert from 'node:assert/strict';
+import { testPlacement } from './test-placement-browser.mjs';
 
 const candidates = [process.env.CHROME_BIN, 'google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser'].filter(Boolean);
 const chromePath = candidates.find(name => spawnSync('which', [name], { encoding:'utf8' }).status === 0 || name.startsWith('/'));
@@ -60,6 +61,10 @@ try {
   });
   await command('Page.enable');
   await command('Runtime.enable');
+  if (process.argv.includes('--placement')) {
+    await testPlacement({ command, evaluate, ready });
+    assert.equal(exceptions.length, 0, 'Runtime errors: '+exceptions.join('; '));
+  } else {
   mkdirSync('browser-evidence',{recursive:true});
   const matrix=[
     {audience:'student',want:['Student dashboard','Video Practice','AI Soul','Speaking','Listening','Reading','Writing','Progress'],deny:['Interview Preparation','10-minute video interview','20-minute assessment']},
@@ -101,6 +106,7 @@ try {
   assert.match(activate.body,/Choose your learning journey/);
   assert.equal(exceptions.length,0,'Runtime errors: '+exceptions.join('; '));
   console.log('PASS: '+checked+' responsive audience matrices, two forbidden deep links, in-app navigation, interview workspace; browser screenshots saved.');
+  }
 } finally {
   ws?.close();
   browser.kill('SIGTERM');
