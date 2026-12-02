@@ -116,3 +116,37 @@ The product identifier in the module is internal. Map provider identifiers
 to it in the verified settlement adapter. Re-read current entitlement and
 completion inside the audit booking transaction. The existing website
 continues to show its locked fallback until those adapters are connected.
+
+### Additive database implementation
+
+Migration `20261202235000_placement_backend.sql` creates private tables and
+authenticated RPCs:
+
+- `placement_preferences_v1()` and `placement_save_preferences_v1(target_company_or_test, exam_window)`
+  derive the account from Auth. Reads fall back to validated, existing
+  placement metadata for that same account. Writes atomically upsert a pair.
+- `placement_access_v1()` exposes only the caller’s access and ordered days.
+  `placement_require_day_v1(day_number)` denies direct requests to locked
+  days. The paid activity handler must call this guard before work begins.
+- `placement_book_audit_v1(slot, idempotency_key)` locks evidence and the
+  selected slot within the transaction. Slot and account uniqueness prevent
+  duplicate bookings, and an identical retry returns the original booking
+  while still eligible. A same-key request for a different slot is rejected.
+
+Use a verified account bearer token accepted by the canonical Supabase
+project. Cross-origin account handoff, real settlement ingestion, verified
+Day 1 evidence, and reviewer slot provisioning must be connected before
+enabling the UI. Never write demonstration values to the private tables in
+production. The proposed same-origin HTTP endpoints above are not deployed.
+
+`placement-scorecard.ts` supplies the model prompt, strict JSON Schema,
+`evaluatePlacementAttempt` provider entry point, and evidence validator.
+It derives readiness bands, checks delivery metrics against trusted data,
+compares source text exactly and rejects invalid or overlapping UTF-16 spans.
+Unreviewed paraphrases are withheld. The current safe release rule permits
+verbatim or nonlexical-filler cleanup only. A production worker must supply
+trusted transcripts and telemetry and connect a structured-output provider.
+
+Run the access and scorecard tests with Node 24. The SQL integration test
+requires PGlite resolvable as `@electric-sql/pglite` or through the
+`PLACEMENT_PGLITE_MODULE` environment variable.
