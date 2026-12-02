@@ -26,6 +26,25 @@
 <link rel="alternate" type="text/plain" href="/llms.txt" title="LanXgrow public AI-readable guide">
 <script type="application/ld+json" id="lx-public-jsonld">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.lanxgrow.com/#organization","name":"LanXgrow","url":"https://www.lanxgrow.com/","logo":"https://www.lanxgrow.com/brand/lanxgrow-wordmark.svg"},{"@type":"WebSite","@id":"https://www.lanxgrow.com/#website","name":"LanXgrow","url":"https://www.lanxgrow.com/","publisher":{"@id":"https://www.lanxgrow.com/#organization"}}]}</script>
 <!-- LX-SEO:END -->
+<style>
+#main > .hero.wrap { padding-block: clamp(3rem, 7vw, 7rem); gap: clamp(2rem, 5vw, 5rem); }
+#main .hero-copy h1 { font-size: clamp(2.5rem, 5vw, 4.75rem); line-height: 1.08; margin-block: .4em .45em; }
+#main .hero-copy .lead { line-height: 1.65; margin-block: 0 1.5rem; }
+#main .hero-copy .hero-value { margin-block: 1.5rem; }
+#main .hero-copy .actions { margin-block: 1.5rem 1rem; row-gap: .8rem; }
+#main > section.wrap:not(.hero) { padding-block: clamp(2.75rem, 6vw, 5rem); }
+.reviewer-preview { margin-block: clamp(1.5rem, 3.5vw, 3rem); padding: clamp(1.25rem, 4vw, 3rem); border: 1px solid #dbe4f1; border-radius: 20px; background: #f4f7fc; color: #0b192c; display: grid; gap: 1.5rem 3rem; }
+.reviewer-preview h2 { margin: .4rem 0 .7rem; line-height: 1.15; }
+.reviewer-preview p { margin: 0; line-height: 1.65; }
+.reviewer-preview form { display: grid; gap: .85rem; min-width: 0; }
+.reviewer-preview label { display: grid; gap: .35rem; font-weight: 600; }
+.reviewer-preview input { box-sizing: border-box; width: 100%; min-height: 46px; border: 1px solid #8797ad; border-radius: 8px; padding: .6rem .75rem; font: inherit; font-size: 16px; background: white; color: #0b192c; }
+.reviewer-preview :focus-visible { outline: 2px solid #1d4ed8; outline-offset: 3px; }
+.reviewer-preview .btn { justify-self: start; min-height: 44px; }
+.reviewer-preview .reviewer-note { font-size: .875rem; color: #344660; }
+@media (min-width: 760px) { .reviewer-preview { grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: start; } }
+</style>
+<script defer src="/reviewer-early-access.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -40,11 +59,11 @@
   <section class="hero wrap">
     <div class="hero-copy">
       <p class="eyebrow"><span></span> JOB INTERVIEW PRACTICE IN ENGLISH</p>
-      <h1>Walk into your next interview <em>with something to say.</em></h1>
+      <h1>Cleared aptitude or coding? <em>Practise the speaking round before test day.</em></h1>
       <p class="lead">LanXgrow helps students, freshers and working professionals practise job interviews in English. Start with a free 60-second warm-up for your placement, first job or next role.</p>
       <ul class="hero-value"><li><strong>1-Day Free Access</strong><span>One full interview practice session · ₹0</span></li><li><strong>One clear drill</strong><span>Know what to fix</span></li><li><strong><a href="/pricing/">7-Day Sprint</a></strong><span>3 HR mock interviews + daily practice</span><span>₹411 total, including 18% GST</span></li></ul>
       <div class="actions"><a class="btn" href="/get-started/">Try the free warm-up →</a><a class="subtle" href="#interactive-practice">See a sample answer ↓</a></div>
-      <p class="micro">Try the 60-second warm-up without an account. In the planned launch flow, sign up to redeem your free full session within 72 hours of your first login. Build on your first session with three HR mock interviews and daily practice in the 7-Day Sprint.</p>
+      <p class="micro">Try the free 60-second warm-up without an account. The 7-Day Sprint is a planned pass with three HR mock interviews and daily practice. Booking and payment are not open on this website.</p>
     </div>
     <figure class="hero-photo interview-studio" id="interview-studio">
       <img src="/home-assets/interview-in-progress.webp" alt="A candidate speaking and gesturing as she practises an interview answer" width="900" height="675" fetchpriority="high">
@@ -73,6 +92,22 @@
       </div>
     </div>
     <p class="practice-disclosure">This guided example uses sample responses and feedback.</p>
+    </section>
+    <section class="reviewer-preview" aria-labelledby="reviewer-title">
+      <div>
+        <p class="eyebrow">Upcoming · Human interview review</p>
+        <h2 id="reviewer-title">Sign up for early access</h2>
+        <p>Get feedback from a manager-level reviewer with 6 to 8 years of hiring and interviewing experience.</p>
+      </div>
+      <form id="reviewer-interest" method="post">
+        <label>Phone Number <input name="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" maxlength="24" required aria-describedby="reviewer-contact-note"></label>
+        <label>Email ID <input name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="reviewer-contact-note"></label>
+        <p class="reviewer-note" id="reviewer-contact-note">We’ll prepare an email for you to send. By sending it, you’re asking LanXgrow to contact you about this launch by WhatsApp and email. <a href="/privacy/">Privacy information</a></p>
+        <button class="btn" type="submit" disabled>Prepare early-access request</button>
+        <p class="reviewer-note" role="status" id="reviewer-status" hidden></p>
+        <a id="reviewer-draft" hidden>Open email draft →</a>
+        <noscript><p><a href="/early-access/">Open the early-access page</a></p></noscript>
+      </form>
     </section></div>
   <section class="wrap journey" id="features">
     <h2>Four ways to prepare for your next interview</h2>
@@ -126,7 +161,7 @@
       <article class="plan"><h3>7-Day Sprint</h3><p class="price">₹411</p><p class="tax">₹348.31 plan price + ₹62.69 GST (18%, included)</p><p class="payment">One-time payment · 7 consecutive days</p><p class="plan-outcome">Rehearse for an upcoming HR round and improve your next answer using feedback.</p><ul class="plan-features"><li><strong>3 HR mock interviews</strong><span>Practise your introduction, project examples and follow-ups about why you want the role.</span></li><li><strong>Daily practice for 7 days</strong><span>Use short drills on interview days and between interviews.</span></li><li><strong>Answer feedback and retest</strong><span>Compare how clearly you explain your action and result across attempts.</span></li><li><strong>One 5-minute Career Consultant session</strong><span>Unlocks after your third completed interview. Review a recurring gap and choose your next drill.</span></li><li><strong>Standalone video assessment</strong><span>Locked. A separate paid unlock is planned. Price pending.</span></li></ul><a class="subtle" href="#plan-comparison">Compare inclusions →</a></article>
       <article class="plan"><h3>30-Day Mastery</h3><p class="price">₹1,614.24</p><p class="tax">₹1,368.00 plan price + ₹246.24 GST (18%)</p><p class="payment">One-time payment · 30 consecutive days</p><p class="plan-outcome">Prepare across hiring rounds and review how your answers and on-camera delivery change.</p><ul class="plan-features"><li><strong>12 mock interviews across four milestones</strong><span>3 HR, 3 flexible HR or Hiring Manager, 3 Hiring Manager, and 3 Founder or Client. Practise increasingly demanding follow-ups about decisions, trade-offs and results.</span></li><li><strong>Daily practice for 30 days</strong><span>Work on feedback between interviews and revisit the gaps that keep coming up.</span></li><li><strong>4 five-minute Career Consultant sessions</strong><span>One unlocks after each set of three completed interviews. Use it to decide what to work on before the next round.</span></li><li><strong>Standalone video assessment</strong><span>Record or upload a separate answer for feedback on pacing, posture, gestures and eye contact. Usage cap pending.</span></li><li><strong>30-day report and next-interview roadmap</strong><span>Review what changed from your first attempt, which skills need more work and which STAR stories to revisit. <a href="/30-day-sample-report/">View a sample report →</a></span></li></ul><a class="subtle" href="#plan-comparison">Compare inclusions →</a></article>
     </div>
-    <p class="micro">In this preview, you can try the warm-up and explore a sample report. Booking and purchase will open when the full experience is available.</p>
+    <p class="micro">The free 60-second warm-up is open now. The 7-Day Sprint is listed at ₹411 total, including 18% GST. Booking and payment are not open on this website.</p>
     <div id="plan-comparison">
     <h3>Compare all three options</h3><p class="comparison-hint" id="pricing-scroll-hint">Swipe to see all three plans, or focus the table and use the arrow keys.</p>
     <div class="table-scroll" tabindex="0" role="region" aria-label="Plan comparison table" aria-describedby="pricing-scroll-hint"><table><thead><tr><th scope="col">What you get</th><th scope="col">1-Day Free</th><th scope="col">7-Day Pass</th><th scope="col">30-Day Plan</th></tr></thead><tbody>
