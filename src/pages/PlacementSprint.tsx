@@ -1,0 +1,141 @@
+import { useRef, useState, type FormEvent } from 'react';
+
+const targets = ['Accenture', 'TCS', 'Infosys', 'Wipro', 'Cognizant', 'Capgemini'] as const;
+const windows = ['In <3 days', 'In 7 days', 'This Month'] as const;
+type Target = typeof targets[number] | 'General Campus Drive';
+type ExamWindow = typeof windows[number];
+type Preferences = { target: Target; examWindow: ExamWindow };
+const key = 'lanxgrow.website.placement-preferences.v1';
+const diagnostic = '/?placement-diagnostic=1';
+
+const simulators = [
+  { title: 'Accenture Communication Simulator', targets: ['Accenture'], description: 'Communication assessment preparation.' },
+  { title: 'Versant / Mettl English Screen', targets: ['Wipro', 'Cognizant', 'Capgemini'], description: 'Spoken English screening preparation.' },
+  { title: 'TCS / Infosys HR Rapid-Fire', targets: ['TCS', 'Infosys', 'General Campus Drive'], description: 'Campus HR interview preparation.' },
+];
+
+function readPreferences(): Preferences | null {
+  try {
+    const saved = JSON.parse(localStorage.getItem(key) ?? 'null');
+    if (saved && [...targets, 'General Campus Drive'].includes(saved.target) && windows.includes(saved.examWindow)) return saved;
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+export default function PlacementSprint() {
+  const [saved, setSaved] = useState(readPreferences);
+  const [step, setStep] = useState<0 | 1 | 2>(() => saved ? 0 : 1);
+  const [target, setTarget] = useState<Target | ''>(saved?.target ?? '');
+  const [examWindow, setExamWindow] = useState<ExamWindow | ''>(saved?.examWindow ?? '');
+  const [error, setError] = useState(false);
+  const submitting = useRef(false);
+  const recommended = simulators.find(card => saved && card.targets.includes(saved.target));
+  const cards = recommended ? [recommended, ...simulators.filter(card => card !== recommended)] : simulators;
+  const validTarget = targets.some(option => option === target);
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!target || !validTarget) return;
+    if (step === 1) {
+      setStep(2);
+      return;
+    }
+    if (!examWindow || submitting.current) return;
+    submitting.current = true;
+    setError(false);
+    try {
+      const preferences = { target, examWindow };
+      localStorage.setItem(key, JSON.stringify(preferences));
+      setSaved(preferences);
+      setStep(0);
+    } catch {
+      setError(true);
+    } finally {
+      submitting.current = false;
+    }
+  }
+
+  return (
+    <main className="mx-auto min-h-screen max-w-4xl space-y-8 px-4 py-8 sm:px-6">
+      <a className="inline-flex min-h-11 items-center underline" href="/">LanXgrow home</a>
+      <h1 className="font-display text-4xl">Placement preparation</h1>
+      <section aria-labelledby="sprint-title">
+        <h2 id="sprint-title" className="text-xl font-semibold">7-Day Sprint</h2>
+        <ol className="mt-3 flex gap-2 overflow-x-auto pb-2">
+          <li className="shrink-0">
+            <a href={diagnostic} className="flex min-h-11 flex-col rounded-xl border border-ink-900 px-3 py-2">
+              <strong>Day 1</strong>
+              <span>Start free diagnostic</span>
+            </a>
+          </li>
+          {[2, 3, 4, 5, 6, 7].map(day => (
+            <li key={day} className="flex shrink-0 flex-col rounded-xl border border-line px-3 py-2">
+              <strong>Day {day}</strong><span>Locked</span>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-2 text-sm">Days 2–7 open together when your ₹411 pass is verified. Pass verification is pending on the website.</p>
+      </section>
+
+      <section aria-labelledby="placement-preferences">
+        <h2 id="placement-preferences" className="text-xl font-semibold">Placement preferences</h2>
+        <p className="mt-2 text-sm">Preferences are saved in this browser. Account sync is pending.</p>
+        {step === 0 && saved ? (
+          <div className="mt-2">
+            <p>{saved.target} · {saved.examWindow}</p>
+            <button type="button" onClick={() => setStep(1)} className="min-h-11 underline">Edit preferences</button>
+          </div>
+        ) : (
+          <form onSubmit={submit} className="mt-3 max-w-md space-y-4 rounded-xl border border-line p-4">
+            <p className="text-sm">Step {step} of 2</p>
+            {step === 1 ? (
+              <label className="block font-semibold">
+                Target Company/Test
+                <select required value={validTarget ? target : ''} onChange={event => setTarget(event.target.value as Target | '')}
+                  className="mt-2 block min-h-11 w-full rounded-lg border border-line bg-white px-3 text-base">
+                  <option value="" disabled>Select your target</option>
+                  {targets.map(option => <option key={option}>{option}</option>)}
+                </select>
+              </label>
+            ) : (
+              <fieldset className="space-y-2">
+                <legend className="mb-2 font-semibold">Exam Date</legend>
+                {windows.map(option => (
+                  <label key={option} className="flex min-h-11 items-center gap-3 rounded-lg border border-line px-3">
+                    <input type="radio" name="exam-date" required checked={examWindow === option} onChange={() => setExamWindow(option)} />
+                    {option}
+                  </label>
+                ))}
+              </fieldset>
+            )}
+            {error && <p role="alert">Couldn’t save your preferences. Try again.</p>}
+            <div className="flex flex-wrap gap-3">
+              {step === 2 && <button type="button" className="min-h-11 px-3 underline" onClick={() => { setError(false); setStep(1); }}>Back</button>}
+              <button type="submit" disabled={step === 1 ? !validTarget : !examWindow}
+                className="min-h-11 rounded-lg bg-ink-900 px-4 text-white disabled:opacity-50">
+                {step === 1 ? 'Continue' : 'Save & continue'}
+              </button>
+            </div>
+          </form>
+        )}
+      </section>
+
+      <section aria-labelledby="simulators-title">
+        <h2 id="simulators-title" className="text-xl font-semibold">Placement Simulators</h2>
+        <p className="mt-2 text-sm">Simulator sessions are pending. Open the existing interview preparation guide to get started.</p>
+        <ul className="mt-3 grid gap-3 sm:grid-cols-3">
+          {cards.map(card => (
+            <li key={card.title} className={'rounded-xl border p-4 ' + (card === recommended ? 'border-ink-900' : 'border-line')}>
+              {card === recommended && <p className="mb-2 text-sm font-semibold">Recommended for you</p>}
+              <h3 className="font-semibold">{card.title}</h3>
+              <p className="mt-2 text-sm">{card.description}</p>
+              <a className="mt-2 inline-flex min-h-11 items-center underline" href="/interview-prep">Open preparation guide</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </main>
+  );
+}

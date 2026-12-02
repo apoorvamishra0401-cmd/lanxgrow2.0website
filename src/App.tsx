@@ -8,6 +8,7 @@ const InterviewPrep = lazy(() => import('@/pages/InterviewPrep'));
 import { lazy, Suspense } from 'react';
 const SmartAI = lazy(() => import('@/smart/SmartAI'));
 const FounderReviewLab = lazy(() => import('@/pages/FounderReviewLab'));
+const PlacementSprint = lazy(() => import('@/pages/PlacementSprint'));
 const GuestEntry = lazy(() => import('@/pages/GuestEntry'));
 const AudienceDashboard = lazy(() => import('@/pages/AudienceDashboard'));
 const InterviewPreparation = lazy(() => import('@/features/interview/ConnectedCareerInterview'));
@@ -41,6 +42,7 @@ export default function App() {
     <PwaStatus />
     {['/smart-ai','/get-started','/signin','/signup','/consent'].includes(pathname) && <div className="lx-shared-header"><Header /></div>}
     <Routes>
+      <Route path="/placement-sprint" element={<Suspense fallback={<p role="status">Opening placement preparation…</p>}><PlacementSprint /></Suspense>} />
       <Route path="/dashboard/:audience/:feature?" element={<Suspense fallback={<p role="status">Opening learner dashboard…</p>}><AudienceDashboard /></Suspense>} />
       <Route path="/activate" element={<Suspense fallback={<p role="status">Checking Google session…</p>}><VerifiedAudienceEnrollment /></Suspense>} />
       <Route path="/career/interview" element={<Suspense fallback={<p role="status">Opening career interview…</p>}><InterviewPreparation /></Suspense>} />
