@@ -105,3 +105,14 @@ type PlacementScorecardV1 = {
 - Store the new versioned payload separately from legacy reports. Load it only
   on the placement scorecard. Use a server-side flag to keep the route disabled
   until verified input, validation and owner-scoped readback are available.
+
+### Executable access policy
+
+`supabase/functions/_shared/placement-access.ts` implements this derivation.
+Run `node --test scripts/test-placement-access.mjs` with Node 24. The module
+has no HTTP endpoint or database adapter. Wire it only after resolving
+canonical identity and reading trusted settlement and Day 1 evidence.
+The product identifier in the module is internal. Map provider identifiers
+to it in the verified settlement adapter. Re-read current entitlement and
+completion inside the audit booking transaction. The existing website
+continues to show its locked fallback until those adapters are connected.
