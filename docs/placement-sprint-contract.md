@@ -150,3 +150,14 @@ trusted transcripts and telemetry and connect a structured-output provider.
 Run the access and scorecard tests with Node 24. The SQL integration test
 requires PGlite resolvable as `@electric-sql/pglite` or through the
 `PLACEMENT_PGLITE_MODULE` environment variable.
+
+### Website preview client
+
+Enable `VITE_PLACEMENT_PREVIEW=true` and set `VITE_PLACEMENT_PREVIEW_REF` to
+the isolated project ref. The existing `VITE_SUPABASE_URL` and
+`VITE_SUPABASE_ANON_KEY` must point to that exact project. The adapter blocks
+the canonical production project and LanXgrow production hostnames. The
+website's existing session is used only when it already belongs to the
+isolated Auth authority. This flag does not authorize cross-domain token
+exchange. Guest mode remains the default. The preview reads paid access,
+but only displays verified state until protected activity routes exist.
