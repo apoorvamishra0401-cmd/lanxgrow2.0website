@@ -1,12 +1,15 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { test } from 'node:test';
 const { PGlite } = process.env.PLACEMENT_PGLITE_MODULE
   ? await import(process.env.PLACEMENT_PGLITE_MODULE)
   : await import('@electric-sql/pglite');
 
 test('placement migrations isolate accounts and gate paid days and audit bookings', async () => {
-  const db = new PGlite();
+  const dataDir = await mkdtemp(join(tmpdir(), 'lanx-placement-qa-'));
+  let db = new PGlite(dataDir);
   const a = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa';
   const b = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb';
   const slot = '11111111-1111-1111-1111-111111111111';
@@ -25,7 +28,7 @@ test('placement migrations isolate accounts and gate paid days and audit booking
         $$ select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$;
       grant usage on schema auth to authenticated;`);
     await db.exec(await readFile(new URL('../supabase/migrations/20261202235000_placement_backend.sql', import.meta.url),'utf8'));
-    await db.query('insert into auth.users values ($1), ($2)', [a,b]);
+    await db.query('insert into auth.users(id) values ($1), ($2)', [a,b]);
     await db.query("insert into placement_private.audit_slots values ($1, now()+interval '2 days', true)", [slot]);
     await db.exec('set role anon');
     await assert.rejects(access(), /permission denied/);
@@ -43,6 +46,28 @@ test('placement migrations isolate accounts and gate paid days and audit booking
     assert.equal((await query('select public.placement_preferences_v1() as result')).exam_window,'In <3 days');
     await account(b);
     assert.equal((await query('select public.placement_preferences_v1() as result')).target_company_or_test,null);
+
+    await query('select public.placement_save_preferences_v1($1,$2) as result',['Accenture','This Month']);
+
+    // Reopen the same isolated database and simulate fresh verified identity claims.
+    await db.close();
+    db = new PGlite(dataDir);
+    await db.exec('set role authenticated');
+    await assert.rejects(query('select public.placement_preferences_v1() as result'), /Authentication required/);
+    await account(a);
+    const preferences = () => query('select public.placement_preferences_v1() as result');
+    assert.deepEqual(await preferences(), {
+      target_company_or_test:'Capgemini', exam_window:'In <3 days',
+      recommended_simulator:'Versant / Mettl English Screen',
+    });
+    await assert.rejects(db.query("select public.placement_save_preferences_v1('TCS','Tomorrow')"), /valid target and exam window/);
+    await assert.rejects(db.query("select public.placement_save_preferences_v1(null,'In 7 days')"), /valid target and exam window/);
+    assert.equal((await preferences()).target_company_or_test,'Capgemini');
+    await account(b);
+    assert.deepEqual(await preferences(), {
+      target_company_or_test:'Accenture', exam_window:'This Month',
+      recommended_simulator:'Accenture Communication Simulator',
+    });
 
     await db.exec('reset role');
     await db.query(`insert into placement_private.pass values
@@ -77,5 +102,6 @@ test('placement migrations isolate accounts and gate paid days and audit booking
     }
   } finally {
     await db.close();
+    await rm(dataDir, {recursive:true, force:true});
   }
 });
