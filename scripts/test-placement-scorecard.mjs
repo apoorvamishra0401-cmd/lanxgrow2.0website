@@ -42,3 +42,44 @@ test('retains supported telemetry and withholds unverified rewrites', () => {
   assert.equal(validatePlacementScorecard(card,evidence).question_rewrites[0].hired_candidate_rewrite,answer.hired_candidate_rewrite);
   assert.equal(validatePlacementScorecard({...card,question_rewrites:[{...answer,hired_candidate_rewrite:'I fixed the API at Infosys.'}]},evidence).question_rewrites[0].hired_candidate_rewrite,null);
 });
+
+test('missing telemetry permits a scorecard without flags and rejects inferred observations', () => {
+  const [{ id, prompt, transcript }] = evidence;
+  const noTelemetry = [{ id, prompt, transcript }];
+  assert.deepEqual(validatePlacementScorecard(card, noTelemetry).delivery_flags, []);
+  const attempted = [
+    ['pace', '185 WPM'], ['fillers', '4 fillers'], ['eye_contact', '12s–16s'],
+  ];
+  for (const [flag_type, metric_or_timestamp] of attempted) {
+    assert.throws(() => validatePlacementScorecard({
+      ...card, delivery_flags: [{question_id:id, flag_type, metric_or_timestamp, actionable_fix:'Try a pause.'}],
+    }, noTelemetry), /lacks matching telemetry/);
+  }
+});
+
+test('rewrite guard preserves negation, uncertainty, ownership and quantities', () => {
+  const transcript = 'We um did not lead the migration. I think our team tested 12 records.';
+  const source = [{ id:'q1', prompt:answer.question_prompt, transcript }];
+  const run = rewrite => validatePlacementScorecard({ ...card, question_rewrites:[{
+    ...answer, user_original_transcript:transcript,
+    error_annotations:[{start:3,end:5,issue_type:'filler',note:'Remove hesitation.'}],
+    hired_candidate_rewrite:rewrite,
+  }]}, source).question_rewrites[0];
+  const cleaned = 'We did not lead the migration. I think our team tested 12 records.';
+  assert.equal(run(cleaned).hired_candidate_rewrite, cleaned);
+  assert.equal(run(cleaned).user_original_transcript, transcript);
+  for (const altered of [
+    cleaned.replace('not ', ''), cleaned.replace('I think ', ''),
+    cleaned.replace('our team tested', 'I tested'), cleaned.replace('12', '120'),
+  ]) assert.equal(run(altered).hired_candidate_rewrite, null);
+});
+
+test('limits flags to three and requires consistent question order', () => {
+  const extra = {...evidence[0], id:'q2'};
+  const second = {...answer, question_id:'q2'};
+  assert.throws(() => validatePlacementScorecard({
+    ...card, question_rewrites:[second,answer],
+  }, [...evidence,extra]), /source evidence mismatch/);
+  const flag = {question_id:'q1',flag_type:'pace', metric_or_timestamp:'185 WPM', actionable_fix:'Pause after the first point.'};
+  assert.throws(() => validatePlacementScorecard({...card,delivery_flags:Array(4).fill(flag)},evidence), /schema/);
+});
