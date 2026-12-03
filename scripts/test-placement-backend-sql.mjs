@@ -69,19 +69,24 @@ test('placement migrations isolate accounts and gate paid days and audit booking
       recommended_simulator:'Accenture Communication Simulator',
     });
 
-    await db.exec('reset role');
+    await assert.rejects(db.query("update placement_private.pass set payment_status='settled'"), /permission denied/);
+    await assert.rejects(db.query("insert into placement_private.day_one values ($1,'forged-b',now())",[b]), /permission denied/);
+    const asService = () => db.exec('reset role; set role service_role');
+    await asService();
     await db.query(`insert into placement_private.pass values
       ($1,'payment-a','placement-7-day-crash-pass','INR',41100,'pending',now()-interval '1 day',now()+interval '6 days',null)`,[a]);
     await account(a);
     assert.deepEqual((await access()).unlockedPaidDays,[]);
     const book = () => query('select public.placement_book_audit_v1($1,$2) as result',[slot,key]);
     await assert.rejects(book(), /settled INR 411/);
-    await db.exec("reset role; update placement_private.pass set payment_status='settled';");
+    await assert.rejects(db.query('select public.placement_require_day_v1(2)'), /locked/);
+    await asService();
+    await db.query("update placement_private.pass set payment_status='settled' where account_id=$1",[a]);
     await account(a);
     assert.deepEqual((await access()).unlockedPaidDays,[2,3,4,5,6,7]);
-    await db.query('select public.placement_require_day_v1(7)');
+    for (const day of [2,3,4,5,6,7]) await db.query('select public.placement_require_day_v1($1)',[day]);
     await assert.rejects(book(), /verified Day 1/);
-    await db.exec('reset role');
+    await asService();
     await db.query("insert into placement_private.day_one values ($1,'verified-a',now())",[a]);
     await account(a);
     assert.equal((await access()).canBookRejectionAudit,true);
@@ -95,11 +100,20 @@ test('placement migrations isolate accounts and gate paid days and audit booking
       "payment_status='failed'", "payment_status='refunded'", "amount_minor=41099",
       "revoked_at=now()", "expires_at=now()-interval '1 hour'",
     ]) {
-      await db.exec(`reset role; update placement_private.pass set payment_status='settled', amount_minor=41100, revoked_at=null, expires_at=now()+interval '6 days'; update placement_private.pass set ${update}`);
+      await asService();
+      await db.exec(`update placement_private.pass set payment_status='settled', amount_minor=41100, revoked_at=null, expires_at=now()+interval '6 days'; update placement_private.pass set ${update}`);
       await account(a);
       assert.deepEqual((await access()).unlockedPaidDays,[]);
+      await assert.rejects(db.query('select public.placement_require_day_v1(7)'), /locked/);
       await assert.rejects(book(), /settled INR 411/);
     }
+    await asService();
+    await db.query(`insert into placement_private.pass values
+      ($1,'payment-b','placement-7-day-crash-pass','INR',41100,'settled',now()-interval '1 day',now()+interval '6 days',null)`,[b]);
+    await db.query("insert into placement_private.day_one values ($1,'verified-b',now())",[b]);
+    await account(b);
+    assert.equal((await access()).canBookRejectionAudit,true);
+    await assert.rejects(book(), /slot is unavailable/);
   } finally {
     await db.close();
     await rm(dataDir, {recursive:true, force:true});
