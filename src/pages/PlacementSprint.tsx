@@ -38,18 +38,18 @@ function decodePreferences(raw: unknown): Preferences | null {
 
 const paidDays = [2, 3, 4, 5, 6, 7];
 
-export default function PlacementSprint() {
-  return placementPreviewEnabled() ? <AccountPlacement /> : <PlacementForm />;
+export default function PlacementSprint({ diagnosticHref = diagnostic }: { diagnosticHref?: string } = {}) {
+  return placementPreviewEnabled() ? <AccountPlacement diagnosticHref={diagnosticHref} /> : <PlacementForm diagnosticHref={diagnosticHref} />;
 }
 
-function AccountPlacement() {
+function AccountPlacement({ diagnosticHref }: { diagnosticHref: string }) {
   const { session, loading } = useAuthSession();
   if (loading) return <p role="status">Loading placement account…</p>;
   if (!session) return <p role="status">Sign in with a preview account to sync placement preferences.</p>;
-  return <PlacementForm key={session.userId} accountId={session.userId} />;
+  return <PlacementForm key={session.userId} accountId={session.userId} diagnosticHref={diagnosticHref} />;
 }
 
-function PlacementForm({ accountId }: { accountId?: string }) {
+function PlacementForm({ accountId, diagnosticHref }: { accountId?: string; diagnosticHref: string }) {
   const accountMode = Boolean(accountId);
   const [saved, setSaved] = useState(() => accountMode ? null : readPreferences());
   const [step, setStep] = useState<0 | 1 | 2>(() => saved ? 0 : 1);
@@ -132,7 +132,7 @@ function PlacementForm({ accountId }: { accountId?: string }) {
         <h2 id="sprint-title" className="text-xl font-semibold">7-Day Sprint</h2>
         <ol className="mt-3 flex gap-2 overflow-x-auto pb-2">
           <li className="shrink-0">
-            <a href={diagnostic} className="flex min-h-11 flex-col rounded-xl border border-ink-900 px-3 py-2">
+            <a href={diagnosticHref} className="flex min-h-11 flex-col rounded-xl border border-ink-900 px-3 py-2">
               <strong>Day 1</strong>
               <span>Start free diagnostic</span>
             </a>
